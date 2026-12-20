@@ -1,0 +1,6 @@
+{
+  "name": "Đào Tạo Khai Minh",
+  "description": "Đào Tạo Khai Minh — Thần số học · Tử vi · DISC · Human Design · IQ · EQ · AQ · Năng lực học sinh",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -123,8 +123,38 @@ select option{color:#000}
 .app-card:hover .app-open svg{transform:translateX(3px)}
 .app-sub{font-size:12px;color:#9fc2b2}
 .app-sub.loaded{color:#8ff0bd;font-weight:500}
-#backDash{position:fixed;left:10px;bottom:10px;z-index:41;font-size:12px;font-weight:600;padding:6px 12px;min-height:34px;border-radius:99px;border:1px solid var(--gold);background:rgba(4,38,26,.94);color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.4)}
-#backDash:hover{background:#0a3d2b}
+#toolBar{position:fixed;left:10px;bottom:10px;z-index:41;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#toolBar[hidden]{display:none}
+#backDash,#changeGuest{font-size:12px;font-weight:600;padding:6px 12px;min-height:36px;border-radius:10px;border:1px solid var(--gold);background:rgba(4,38,26,.94);color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.4);white-space:nowrap}
+#backDash:hover,#changeGuest:hover{background:#0a3d2b}
+#changeGuest{border-color:rgba(224,184,90,.55);color:#eaf5ef;font-weight:500}
+#changeGuest b{color:var(--gold2);font-weight:600}
+/* CỔNG NHẬP THÔNG TIN BẮT BUỘC MỖI TAB */
+#v-gate{min-height:100%;padding:28px clamp(16px,4vw,48px) 64px;display:flex;align-items:center;justify-content:center;background:radial-gradient(960px 500px at 16% 6%,rgba(15,107,72,.38) 0,transparent 62%),radial-gradient(760px 420px at 88% 92%,rgba(224,184,90,.12) 0,transparent 58%),linear-gradient(165deg,#031811,#052a1d 55%,#042217)}
+#v-gate[hidden]{display:none}
+.gate-shell{width:100%;max-width:960px;display:grid;grid-template-columns:minmax(260px,340px) 1fr;border-radius:18px;border:1px solid rgba(224,184,90,.34);background:#052419;box-shadow:0 28px 72px rgba(0,0,0,.5);overflow:hidden}
+.gate-info{padding:28px 26px;background:linear-gradient(175deg,rgba(224,184,90,.1),rgba(4,24,17,.65));border-right:1px solid rgba(224,184,90,.18);display:flex;flex-direction:column;gap:14px}
+.gate-ico{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(224,184,90,.12);border:1px solid rgba(224,184,90,.36);color:var(--gold2)}
+.gate-ico svg{width:26px;height:26px}
+.gate-kicker{font-size:12px;color:#9fc2b2;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.gate-info h2{margin:0;font:700 clamp(24px,3vw,30px)/1.2 'Playfair Display',serif;color:var(--gold2);text-wrap:balance}
+.gate-info p{margin:0;font-size:13.5px;line-height:1.62;color:#c3ddd2}
+.gate-note{margin-top:auto;padding-top:16px;border-top:1px solid rgba(224,184,90,.18);font-size:12.5px;line-height:1.55;color:#9fc2b2}
+.gate-note strong{display:block;color:var(--gold2);margin-bottom:3px;font-weight:600}
+.gate-form{padding:28px 28px 26px;display:flex;flex-direction:column;gap:14px}
+.gate-form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(224,184,90,.16)}
+.gate-form-head h3{margin:0 0 3px;font:600 19px/1.3 'Playfair Display',serif;color:#fff}
+.gate-form-head span{display:block;font-size:12.5px;color:#9fc2b2}
+.gate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gate-grid .full{grid-column:1/-1}
+.gate-grid label.f{font-size:12.5px;color:#b8d5c8;margin-bottom:4px;font-weight:500}
+.gate-grid label.f em{color:#ff8a8a;font-style:normal;margin-left:2px}
+.gate-grid input,.gate-grid select,.gate-grid textarea{min-height:42px;padding:9px 12px;border-radius:10px;border:1px solid rgba(224,184,90,.24);background:rgba(2,14,10,.55);color:#fff;transition:border-color .16s}
+.gate-grid input:focus,.gate-grid select:focus,.gate-grid textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(224,184,90,.16)}
+.gate-grid textarea{min-height:78px;resize:vertical}
+.gate-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px}
+.gate-acts-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.gate-submit{min-height:44px;padding:10px 22px;display:inline-flex;align-items:center;gap:8px}
 #toolLoad{position:absolute;inset:0;z-index:35;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(4,38,26,.92);color:var(--gold2);font-size:15px}
 #toolLoad.on{display:flex}
 .km-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(224,184,90,.24);border-top-color:var(--gold2);animation:kmSpin .8s linear infinite}
@@ -134,30 +164,98 @@ select option{color:#000}
 #secLock .sbox{max-width:460px;padding:28px 26px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(160deg,#06301f,#04261a);box-shadow:0 24px 64px rgba(0,0,0,.6)}
 #secLock h2{margin:0 0 10px;font:600 22px 'Playfair Display',serif;color:var(--gold2)}
 #secLock p{margin:0 0 18px;color:#b7d4c6;font-size:14px;line-height:1.6}
-/* ADMIN */
-#admin{position:fixed;inset:0;z-index:80;background:#071a14;display:none;grid-template-columns:210px 1fr;color:#e6f2ec}
+/* ADMIN POWER BI EXECUTIVE DASHBOARD */
+#admin{position:fixed;inset:0;z-index:80;background:#04150f;display:none;grid-template-columns:242px 1fr;color:#eaf4ef}
 #admin.on{display:grid}
-.side{background:linear-gradient(180deg,#031a12,#052c1e);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-.side h2{font:700 18px 'Playfair Display',serif;color:var(--gold2);margin:0 8px 14px}
-.side button{text-align:left;border:0;background:transparent;color:var(--mut);padding:10px 12px;border-radius:10px}
-.side button.on{background:rgba(224,184,90,.16);color:var(--gold2);font-weight:600}
-.side .mode{margin-top:auto;font-size:11px;color:var(--mut);padding:8px}
-.cnt{overflow:auto;padding:18px 22px 40px;background:radial-gradient(800px 400px at 80% -10%,#0e4a34 0,transparent 60%),#071a14}
-.cnt h1{margin:0 0 14px;font:600 24px 'Playfair Display',serif;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-.kpi{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:14px;padding:14px;border-top:3px solid var(--c,var(--gold))}
-.kpi small{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:26px;font-weight:700;margin-top:2px}
-.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px}.grid3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pan{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.pan h3{margin:0 0 8px;font-size:14px;color:var(--gold2);font-weight:600}
+.side{background:linear-gradient(180deg,#03120d,#051e16);border-right:1px solid rgba(224,184,90,.2);padding:18px 12px 16px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.side-brand{padding:2px 10px 14px;margin-bottom:8px;border-bottom:1px solid rgba(224,184,90,.16)}
+.side-brand h2{font:700 19px/1.2 'Playfair Display',serif;color:var(--gold2);margin:0 0 3px}
+.side-brand span{display:block;font-size:11.5px;color:#8cb3a2}
+.side button{text-align:left;border:1px solid transparent;background:transparent;color:#9fc2b2;padding:10px 12px;min-height:42px;border-radius:10px;font-size:13.5px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .15s,color .15s,border-color .15s}
+.side button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.side button.on{background:rgba(224,184,90,.14);border-color:rgba(224,184,90,.34);color:var(--gold2);font-weight:600}
+.side .nav-cnt{font-size:11.5px;color:#8cb3a2;font-variant-numeric:tabular-nums}
+.side button.on .nav-cnt{color:var(--gold2)}
+.side-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(224,184,90,.14);display:flex;flex-direction:column;gap:6px}
+.side .mode{font-size:11px;color:#7da694;padding:6px 10px 0}
+.cnt{overflow:auto;padding:22px 26px 52px;background:radial-gradient(960px 440px at 85% -8%,rgba(15,96,66,.26) 0,transparent 62%),#04150f}
+.cnt h1{margin:0 0 16px;font:700 clamp(22px,2.4vw,28px)/1.2 'Playfair Display',serif;color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pbi-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(224,184,90,.18)}
+.pbi-head h1{margin:0 0 4px}
+.pbi-sub{font-size:13px;color:#9fc2b2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.pbi-sub b{color:var(--gold2);font-weight:600}
+.pbi-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* Power BI Slicer Bar */
+.pbi-slicers{background:#072017;border:1px solid rgba(224,184,90,.2);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:flex;flex-direction:column;gap:12px}
+.pbi-progs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pbi-chip{border:1px solid rgba(224,184,90,.2);background:rgba(255,255,255,.03);color:#b7d4c6;padding:7px 12px;min-height:36px;border-radius:9px;font-size:12.5px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:background .14s,border-color .14s,color .14s}
+.pbi-chip:hover{color:#fff;border-color:rgba(224,184,90,.5);background:rgba(255,255,255,.06)}
+.pbi-chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);color:#1b1503;font-weight:700}
+.pbi-chip .pc{font-variant-numeric:tabular-nums;opacity:.8;font-size:11.5px}
+.pbi-chip.on .pc{opacity:1;color:#1b1503}
+.pbi-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pbi-seg{display:inline-flex;background:rgba(0,0,0,.28);border:1px solid rgba(224,184,90,.18);border-radius:9px;padding:3px;gap:2px}
+.pbi-seg button{border:0;background:transparent;color:#9fc2b2;padding:6px 11px;min-height:32px;border-radius:7px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.pbi-seg button:hover{color:#fff}
+.pbi-seg button.on{background:rgba(224,184,90,.2);color:var(--gold2);font-weight:600}
+.pbi-controls input,.pbi-controls select{width:auto;min-height:38px;padding:7px 11px;font-size:13px;border-radius:9px;border:1px solid rgba(224,184,90,.22);background:rgba(2,14,10,.55);color:#fff}
+.pbi-controls input[type="search"]{min-width:220px;flex:1 1 220px;max-width:340px}
+.pbi-controls input[type="date"]{width:142px;font-variant-numeric:tabular-nums}
+.pbi-active-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;border-radius:10px;background:rgba(224,184,90,.09);border:1px solid rgba(224,184,90,.28);margin-bottom:14px;font-size:12.5px;color:#f6e3a1}
+/* Executive KPI Strip */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#072017;border:1px solid rgba(224,184,90,.2);border-top:2px solid var(--c,var(--gold));border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi small{color:#94b9a8;font-size:12px;font-weight:500}
+.kpi b{display:block;font-size:27px;line-height:1.15;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .ksub{font-size:12px;color:#9fc2b2;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .ksub em{font-style:normal;color:var(--gold2);font-weight:600}
+/* Power BI Chart Grid */
+.grid2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.pbi-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.pan{background:#072017;border:1px solid rgba(224,184,90,.2);border-radius:14px;padding:16px 18px;min-width:0}
+.pan-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.pan h3{margin:0;font-size:14.5px;color:var(--gold2);font-weight:600}
+.pan-hint{font-size:11.5px;color:#83aa98;font-variant-numeric:tabular-nums}
 .pan svg{width:100%;height:auto;display:block}
-.tw{overflow:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}th{background:rgba(224,184,90,.14);color:var(--gold2);position:sticky;top:0}
-tr:hover td{background:rgba(255,255,255,.04)}
-.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}.t-active{background:#0d5a3a;color:#9ff5c8}.t-soon{background:#b01212;color:#fff}.t-expired{background:#4a1111;color:#ff9d9d}.t-none{background:#33413b;color:#bcd}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar input,.bar select{width:auto;min-width:150px}
-@media(max-width:960px){.dash-grid,.dash-grid.is-all{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid.is-all .app-card:nth-child(n){grid-column:span 1}.dash-grid.is-all .app-card:last-child{grid-column:span 2}}
-@media(max-width:860px){.cover{grid-template-columns:1fr}.frm{grid-template-columns:1fr}#admin{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{flex-direction:row;overflow:auto;padding:8px}.side h2,.side .mode{display:none}.grid2,.grid3{grid-template-columns:1fr}.top{padding-left:62px}}
-@media(max-width:600px){.dash-grid,.dash-grid.is-all,.dash-grid.is-sub{grid-template-columns:1fr}.dash-grid.is-all .app-card:last-child{grid-column:span 1}.nt-enter{width:100%}.nt-enter-wrap{padding:16px}.app-card{padding:18px 18px 16px}#acct span{display:none}}
+/* Interactive Ranked Horizontal Bars */
+.pbi-rank{display:flex;flex-direction:column;gap:9px}
+.pbi-rrow{display:grid;grid-template-columns:minmax(108px,138px) 1fr auto;align-items:center;gap:10px;padding:5px 7px;margin:0 -7px;border-radius:8px;cursor:pointer;border:1px solid transparent;background:transparent;color:inherit;text-align:left;width:calc(100% + 14px);transition:background .14s,border-color .14s}
+.pbi-rrow:hover{background:rgba(255,255,255,.045)}
+.pbi-rrow.on{background:rgba(224,184,90,.12);border-color:rgba(224,184,90,.38)}
+.pbi-rname{font-size:12.5px;color:#e6f2ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.pbi-rtrack{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.pbi-rfill{height:100%;border-radius:99px;transition:width .25s cubic-bezier(.16,1,.3,1)}
+.pbi-rval{font-size:12px;color:#f6e3a1;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;min-width:68px;text-align:right}
+.pbi-rval span{color:#8eb5a4;font-weight:400;margin-left:4px}
+/* Bulk Action Bar & Executive Data Table */
+.bulk-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:11px;background:rgba(176,18,18,.18);border:1px solid rgba(255,107,107,.42);margin-bottom:10px;font-size:13px;color:#fff}
+.bulk-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tw{overflow:auto;border:1px solid rgba(224,184,90,.2);border-radius:12px;background:#051a13}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap;vertical-align:middle}
+th{background:#0b2d21;color:var(--gold2);position:sticky;top:0;z-index:2;font-weight:600;font-size:12.5px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:#fff}
+tr:hover td{background:rgba(224,184,90,.05)}
+tr.sel td{background:rgba(224,184,90,.1)}
+td.chk,th.chk{width:38px;text-align:center;padding:8px}
+td.chk input,th.chk input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;padding:0;min-height:0}
+.pbi-person{display:flex;align-items:center;gap:9px}
+.pbi-ava{width:28px;height:28px;border-radius:8px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:rgba(224,184,90,.16);color:var(--gold2);border:1px solid rgba(224,184,90,.26)}
+.pbi-prog-lbl{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#eaf5ef}
+.pbi-swatch{width:8px;height:8px;border-radius:2px;flex:none}
+.pbi-note{white-space:normal;min-width:190px;max-width:300px;color:#cfe4da;line-height:1.45}
+.pbi-empty{text-align:center;padding:34px 16px;color:#8eb5a4}
+.pbi-empty b{display:block;color:#eaf5ef;font-size:15px;margin-bottom:4px}
+.tag{padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600}.t-active{background:#0d5a3a;color:#9ff5c8}.t-soon{background:#b01212;color:#fff}.t-expired{background:#4a1111;color:#ff9d9d}.t-none{background:#233830;color:#bcd}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input,.bar select{width:auto;min-width:150px}
+.pbi-click{cursor:pointer}
+.pbi-click:hover{opacity:.86}
+@media(max-width:1120px){.pbi-grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:960px){.dash-grid,.dash-grid.is-all{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid.is-all .app-card:nth-child(n){grid-column:span 1}.dash-grid.is-all .app-card:last-child{grid-column:span 2}.gate-shell{grid-template-columns:1fr}.gate-info{border-right:0;border-bottom:1px solid rgba(224,184,90,.18)}}
+@media(max-width:860px){.cover{grid-template-columns:1fr}.frm{grid-template-columns:1fr}#admin{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{flex-direction:row;align-items:center;overflow:auto;padding:8px;gap:4px}.side button{white-space:nowrap;flex:none;padding:8px 10px;min-height:38px}.side-brand,.side .mode{display:none}.side-foot{flex-direction:row;margin-top:0;padding-top:0;border-top:0;margin-left:auto}.grid2,.grid3,.pbi-grid3{grid-template-columns:1fr}.top{padding-left:62px}.cnt{padding:16px 14px 44px}}
+@media(max-width:600px){.dash-grid,.dash-grid.is-all,.dash-grid.is-sub{grid-template-columns:1fr}.dash-grid.is-all .app-card:last-child{grid-column:span 1}.nt-enter{width:100%}.nt-enter-wrap{padding:16px}.app-card{padding:18px 18px 16px}#acct span{display:none}.gate-grid{grid-template-columns:1fr}.gate-form,.gate-info{padding:20px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -211,11 +309,23 @@ tr:hover td{background:rgba(255,255,255,.04)}
  </section>
  <section id="v-notice" hidden></section>
  <section id="v-apps" hidden></section>
- <div id="frames"></div><div id="toolLoad"><div class="km-spin"></div><span>Đang giải mã và khởi chạy công cụ…</span></div><button id="backDash" hidden title="Quay lại bảng điều khiển ứng dụng">← Bảng ứng dụng</button>
+ <section id="v-gate" hidden></section>
+ <div id="frames"></div><div id="toolLoad"><div class="km-spin"></div><span>Đang giải mã và khởi chạy công cụ…</span></div>
+ <div id="toolBar" hidden><button type="button" id="backDash" title="Quay lại bảng điều khiển ứng dụng">← Bảng ứng dụng</button><button type="button" id="changeGuest" title="Nhập thông tin khách hàng mới cho chương trình này">Đổi khách xem</button></div>
 </main>
 <div id="expw"></div><div id="modal"></div><div id="toast"></div>
 <div id="secLock" aria-live="assertive"><div class="sbox"><h2>Nội dung được bảo vệ</h2><p>Hệ thống phát hiện công cụ kiểm tra mã nguồn đang mở. Vui lòng đóng công cụ nhà phát triển (DevTools) và tải lại trang để tiếp tục sử dụng.</p><button type="button" class="btn" id="secReload">Tải lại trang</button></div></div>
-<div id="admin"><aside class="side"><h2>Khai Minh Admin</h2>
- <button data-pg="dash">📊 Tổng quan</button><button data-pg="leads">🧾 Khách đã xem</button><button data-pg="users">👤 Tài khoản</button><button data-pg="acts">📈 Hoạt động &amp; báo cáo</button><button data-pg="notes">📣 Thông báo</button>
- <button id="aExit" style="margin-top:8px">⟵ Về trang chủ</button><button id="aOut" style="color:#ffb4b4;border:1px solid #a33">⏻ Đăng xuất</button><div class="mode" id="aMode"></div></aside>
+<div id="admin"><aside class="side">
+ <div class="side-brand"><h2>Khai Minh BI</h2><span>Executive Analytics &amp; CRM</span></div>
+ <button data-pg="dash"><span>Tổng quan Power BI</span></button>
+ <button data-pg="leads"><span>Khách hàng &amp; 7 Tab</span><span class="nav-cnt" id="navLeadsCnt"></span></button>
+ <button data-pg="users"><span>Tài khoản thành viên</span><span class="nav-cnt" id="navUsersCnt"></span></button>
+ <button data-pg="acts"><span>Nhật ký công cụ</span></button>
+ <button data-pg="notes"><span>Thông báo</span></button>
+ <div class="side-foot">
+  <button id="aExit">← Về trang chủ</button>
+  <button id="aOut" style="color:#ffb4b4;border:1px solid rgba(255,107,107,.4)">Đăng xuất quản trị</button>
+  <div class="mode" id="aMode"></div>
+ </div>
+</aside>
  <section class="cnt" id="aCnt"></section></div>

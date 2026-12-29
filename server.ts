@@ -32,6 +32,15 @@ function resolveUpstreamUrl(): string {
 const UPSTREAM_URL = resolveUpstreamUrl();
 
 const ALLOWED_TOOLS = new Set(['tsh', 'tv', 'disc', 'kid', 'hd', 'aq', 'hs']);
+const SOURCE_TO_TOOL: Record<string, string> = {
+  'thần số học': 'tsh',
+  'tử vi': 'tv',
+  'disc': 'disc',
+  'disc kid': 'kid',
+  'human design': 'hd',
+  'iq · eq · aq': 'aq',
+  'năng lực học sinh': 'hs',
+};
 const ALLOWED_ACTIONS = new Set([
   'ping',
   'lead.save',
@@ -68,8 +77,45 @@ interface CacheEntry {
 
 const userAuthCache = new Map<string, CacheEntry>();
 const adminAuthCache = new Map<string, CacheEntry>();
+const toolGateGrants = new Map<string, number>();
 const hardenedToolCache = new Map<string, Buffer>();
 const rateWindows = new Map<string, number[]>();
+
+function resolveLeadToolKey(body: Record<string, unknown>): string {
+  const tk = typeof body.toolKey === 'string' ? body.toolKey.trim().toLowerCase() : '';
+  if (ALLOWED_TOOLS.has(tk)) {
+    return tk;
+  }
+  const src = typeof body.source === 'string' ? body.source.trim().toLowerCase() : '';
+  return SOURCE_TO_TOOL[src] || '';
+}
+
+function hasValidLeadFields(body: Record<string, unknown>): boolean {
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const dob = typeof body.dob === 'string' ? body.dob.trim() : '';
+  const gender = typeof body.gender === 'string' ? body.gender.trim() : '';
+  const phone = typeof body.phone === 'string' ? body.phone.replace(/\D/g, '') : '';
+  return name.length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(dob) && gender.length >= 1 && phone.length >= 9 && phone.length <= 12;
+}
+
+function grantToolGate(subject: string, toolKey: string): void {
+  if (!subject || !ALLOWED_TOOLS.has(toolKey)) return;
+  if (toolGateGrants.size > 10000) {
+    const now = Date.now();
+    for (const [k, exp] of toolGateGrants.entries()) {
+      if (exp <= now) toolGateGrants.delete(k);
+    }
+    if (toolGateGrants.size > 10000) toolGateGrants.clear();
+  }
+  toolGateGrants.set(`${subject}:${toolKey}`, Date.now() + 60 * 60_000);
+}
+
+function hasToolGateGrant(subject: string, toolKey: string): boolean {
+  const exp = toolGateGrants.get(`${subject}:${toolKey}`) || 0;
+  if (exp > Date.now()) return true;
+  if (exp) toolGateGrants.delete(`${subject}:${toolKey}`);
+  return false;
+}
 
 let cachedShellHtml: string | null = null;
 let cachedShellMtime = -1;
@@ -456,6 +502,7 @@ async function startServer(): Promise<void> {
 
     const forward: Record<string, unknown> = {...body, action};
     delete forward.role_cookie;
+    delete forward.toolKey;
 
     const isAdminAction = action.startsWith('admin.') && action !== 'admin.login';
     if (isAdminAction) {
@@ -480,6 +527,14 @@ async function startServer(): Promise<void> {
     }
 
     const upstream = await callUpstream(forward);
+
+    if (action === 'lead.save') {
+      const toolKey = resolveLeadToolKey(body);
+      if (toolKey && hasValidLeadFields(body) && (upstream.ok === true || upstream.net === true)) {
+        const subject = cookies.km_u || ip;
+        grantToolGate(subject, toolKey);
+      }
+    }
 
     if (action === 'login' && upstream.ok === true && typeof upstream.token === 'string') {
       appendCookie(res, req, 'km_u', upstream.token, 12 * 3600);
@@ -568,16 +623,27 @@ async function startServer(): Promise<void> {
     }
 
     const cookies = parseCookies(req);
-    const authorized =
-      (cookies.km_a && (await verifyAdminToken(cookies.km_a))) ||
-      (cookies.km_u && (await verifyMemberToken(cookies.km_u)));
+    const isAdmin = Boolean(cookies.km_a && (await verifyAdminToken(cookies.km_a)));
+    const isMember = !isAdmin && Boolean(cookies.km_u && (await verifyMemberToken(cookies.km_u)));
 
-    if (!authorized) {
+    if (!isAdmin && !isMember) {
       res.status(403).json({
         ok: false,
         error: 'Tài khoản chưa đăng nhập, chưa được cấp gói hoặc đã hết hạn.',
       });
       return;
+    }
+
+    if (!isAdmin) {
+      const subject = cookies.km_u || ip;
+      if (!hasToolGateGrant(subject, key)) {
+        res.status(403).json({
+          ok: false,
+          requireGate: true,
+          error: 'Vui lòng nhập đầy đủ thông tin khách hàng trước khi mở chương trình này.',
+        });
+        return;
+      }
     }
 
     const toolBuf = getHardenedToolBuffer(key);

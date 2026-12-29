@@ -3,59 +3,24 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {buildProtectedShellHtml} from './scripts/build-protected.ts';
 
 export default defineConfig(() => {
   return {
+    build: {
+      sourcemap: false,
+    },
     plugins: [
       {
-        name: 'serve-exact-khai-minh-html',
-        configureServer(server) {
-          const exactHtmlPath = path.resolve(
-            __dirname,
-            'public/assets/aistudio/_ng_D_ng_Khai_Minh_45112adc.html',
-          );
-          let cachedMtime = -1;
-          let cachedHtml: Buffer | null = null;
-
-          const getExactHtml = (): Buffer => {
-            const stat = fs.statSync(exactHtmlPath);
-            if (!cachedHtml || stat.mtimeMs !== cachedMtime) {
-              cachedHtml = fs.readFileSync(exactHtmlPath);
-              cachedMtime = stat.mtimeMs;
-            }
-            return cachedHtml;
-          };
-
-          server.middlewares.use((req, res, next) => {
-            const pathname = (req.url || '/').split('?')[0];
-            if (
-              (req.method === 'GET' || req.method === 'HEAD') &&
-              (pathname === '/' || pathname === '/index.html')
-            ) {
-              if (fs.existsSync(exactHtmlPath)) {
-                const html = getExactHtml();
-                res.statusCode = 200;
-                res.setHeader('Content-Type', 'text/html; charset=utf-8');
-                res.setHeader('Content-Length', html.length);
-                res.setHeader('Cache-Control', 'no-cache');
-                res.end(req.method === 'HEAD' ? undefined : html);
-                return;
-              }
-            }
-            next();
-          });
-        },
+        name: 'build-protected-khai-minh-html',
+        apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
             return;
           }
-          const exactHtmlPath = path.resolve(
-            __dirname,
-            'public/assets/aistudio/_ng_D_ng_Khai_Minh_45112adc.html',
-          );
           const distHtmlPath = path.resolve(__dirname, 'dist/index.html');
-          if (fs.existsSync(exactHtmlPath) && fs.existsSync(path.dirname(distHtmlPath))) {
-            fs.copyFileSync(exactHtmlPath, distHtmlPath);
+          if (fs.existsSync(path.dirname(distHtmlPath))) {
+            fs.writeFileSync(distHtmlPath, buildProtectedShellHtml(), 'utf8');
           }
         },
       },
